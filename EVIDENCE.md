@@ -39,13 +39,36 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R1, test_process_calulation() within test_batch_calculator.py
+
+- Expected result and actual failure: Expected: Calling process_calculation("add", "10", "5") should return ("OK", 15, ""). Actual: It returned a        NotImplementedError as process_calculation had not been completed yet.
+
+- Before/fix commits: Before Commit: b33499ffe1348494c7b80a8fad757fcd48df544f
+                      After Commit: 86fd2f660574fb49ea102f34d49df0a8a50d6d99
+- Failing/passing local runs: Failing Command: python3 -m pytest -v
+                              Outcome: 5 passes, 1 failed. The new test failed with a NotImplementedError
+                              Failing Log: evidence/local-before.txt
+                              Passing Command: python3 -m pytest -v
+                              Outcome: 6 tests passed
+                              Passing Log: evidence/local-after.txt
+
+
+- Failing/passing CI runs: Failing CI Run: https://github.com/Cameron1984/Calculator/actions/runs/45444923941/job/138625929005
+                           Passing CI Run: https://github.com/Cameron1984/Calculator/actions/runs/45643988078/job/139309890956, 
+                           Hash of Failing Commit: b33499ffe1348494c7b80a8fad757fcd48df544f 
+                           Hash of Passing Commit: 86fd2f660574fb49ea102f34d49df0a8a50d6d99
+                           Files Saved in Evidence: before-commit.txt, ci-before.png, ci-before.txt, local-before.txt, 
+                                                    fix-commit.txt, ci-after.png, ci-after.txt, local-after.txt
+
+- CI diagnosis: Event: Push
+                Runner: ubuntu-latest
+                Job: Tests
+                Failed Step: Run the tests
+                Useful Log Message: NotImplementedError: Complete process_calculation for the coursework
+
+- Cause and implementation fix: Cause: process_calculation() was incomplete
+                                Fix: Implemented process_calculation() by stripping parameters, and implementing checks for the 3          error conditions by using a function dispatch dictionary and casting the operands to integers. 
+
 
 ## 3. Repeatable checks and local hook
 
