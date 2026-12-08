@@ -67,7 +67,7 @@ missing feature is acceptable; retain the test in the final suite.
                 Useful Log Message: NotImplementedError: Complete process_calculation for the coursework
 
 - Cause and implementation fix: Cause: process_calculation() was incomplete
-                                Fix: Implemented process_calculation() by stripping parameters, and implementing checks for the 3          error conditions by using a function dispatch dictionary and casting the operands to integers. 
+                                Fix: Implemented process_calculation() by stripping parameters, and implementing checks for the 3 error conditions by using a function dispatch dictionary and casting the operands to integers. 
 
 
 ## 3. Repeatable checks and local hook
