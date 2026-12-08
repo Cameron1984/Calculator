@@ -30,9 +30,11 @@ submit the final CI run as a separate PDF or screenshot.
         - requirements-dev.txt - contains packages required to be installed to run calculator
         - .gitigonre - contains files to be ingored by git
 
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
+- Feature branch and PR: [feature/add-test-cases, https://github.com/Cameron1984/Calculator/pull/6, evidence/pull-request.png]
 
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: I checked the diff in the PR, verifying that changes to test_batch_calculator.py included
+               tests for arithmetic operations, decimals and negatives, whitespace, error conditions and 
+               the priority in which the error conditions are applied. No issues were identified.
 
 ## 2. Test failure, diagnosis and fix
 
@@ -83,7 +85,11 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: Command for Normal Results: python3 batch_runner.py data/normal.csv results.csv > 
+                            normal-output.txt
+                            Command for Mixed Results: python3 batch_runner.py data/mixed.csv mixed-results.csv > mixed-output.txt
+                            Output Evidence Path: evidence/normal-output.txt, evidence/mixed-output.txt
+ 
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
