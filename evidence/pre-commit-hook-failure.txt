@@ -1,0 +1,35 @@
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /Volumes/aldridgc/calculator/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Volumes/aldridgc/calculator
+collected 6 items                                                              
+
+test_batch_calculator.py::test_process_calculation FAILED                [ 16%]
+test_calculator.py::test_add PASSED                                      [ 33%]
+test_calculator.py::test_divide PASSED                                   [ 50%]
+test_calculator.py::test_subtract PASSED                                 [ 66%]
+test_calculator.py::test_multiply PASSED                                 [ 83%]
+test_calculator.py::test_zero_multiplication PASSED                      [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_process_calculation ___________________________
+
+    def test_process_calculation():
+        #add
+>       assert process_calculation("add", "10", "5") == ("OK", 20, "")
+E       AssertionError: assert ('OK', 15.0, '') == ('OK', 20, '')
+E         
+E         At index 1 diff: 15.0 != 20
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E               'OK',
+E         -     20,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_batch_calculator.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_process_calculation - AssertionError: assert ('OK', 15.0, '') == ('OK', 20, '')
+========================= 1 failed, 5 passed in 0.32s ==========================
