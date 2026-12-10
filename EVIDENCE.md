@@ -69,15 +69,38 @@ missing feature is acceptable; retain the test in the final suite.
                 Useful Log Message: NotImplementedError: Complete process_calculation for the coursework
 
 - Cause and implementation fix: Cause: process_calculation() was incomplete
-                                Fix: Implemented process_calculation() by stripping parameters, and implementing checks for the 3 error conditions by using a function dispatch dictionary and casting the operands to integers. 
+                                Fix: Implemented process_calculation() by stripping parameters, and implementing checks for the 3 error conditions by using a     function dispatch dictionary and casting the operands to integers. 
 
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
+- Common check script: Check Script Path: calculator/check.sh
+                       Check Script: ./check.sh
+
+- Prerequisites and hook installation: Information for Prerequisites and hook installation can be found under the "Pre-Commit Hook" section of README.md
+
+- Blocked commit attempt: Short Transcript: "git commit..." caused check.sh to run. 1 test failed, 5 passed, the commit was not accepted
+                          Base Commit: 67dbaa8a59f3d0b1860512d0bbc0f79ceff6628b
+                          After Commit Attempt: 67dbaa8a59f3d0b1860512d0bbc0f79ceff6628b 
+                          Working-Tree State: On branch coursework
+                                              Your branch is up to date with 'origin/coursework'.
+
+                                              Changes to be committed:
+                                              (use "git restore --staged <file>..." to unstage)
+                                                  modified:   test_batch_calculator.py    
+                                              Changes not staged for commit:
+                                              (use "git add <file>..." to update what will be committed)
+                                              (use "git restore <file>..." to discard changes in working directory)
+                                                  modified:   .DS_Store
+                                                  modified:   evidence/.DS_Store    
+                                              Untracked files:
+                                              (use "git add <file>..." to include in what will be committed)
+                                                  evidence/pre-commit-hook-failure.txt
+                                                  evidence/pre-commit-hook-pass.txt
+
+- Permitted commit after the fix: Short Transcript: "git commit..." caused check.sh to run, 6 tests passed and the commit was acceopted
+                                  Resulting Hash: fdc474dc5367208bc5ddde63411e1b742a90ba48
+                                  
 - Hook limitations and independent CI checks: [your explanation]
 
 The hook may use the same failure case as section 2 or another case. A blocked
