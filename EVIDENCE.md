@@ -79,7 +79,8 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Prerequisites and hook installation: Information for Prerequisites and hook installation can be found under the "Pre-Commit Hook" section of README.md
 
-- Blocked commit attempt: Short Transcript: "git commit..." caused check.sh to run. 1 test failed, 5 passed, the commit was not accepted
+- Blocked commit attempt: Short Transcript: "git commit..." caused check.sh to run. 1 test failed, 5 passed, the commit 
+                                            was not accepted
                           Base Commit: 67dbaa8a59f3d0b1860512d0bbc0f79ceff6628b
                           After Commit Attempt: 67dbaa8a59f3d0b1860512d0bbc0f79ceff6628b 
                           Working-Tree State: On branch coursework
@@ -98,13 +99,12 @@ missing feature is acceptable; retain the test in the final suite.
                                                   evidence/pre-commit-hook-failure.txt
                                                   evidence/pre-commit-hook-pass.txt
 
-- Permitted commit after the fix: Short Transcript: "git commit..." caused check.sh to run, 6 tests passed and the commit was acceopted
+- Permitted commit after the fix: Short Transcript: "git commit..." caused check.sh to run, 6 tests passed and the 
+                                  commit was acceopted.
                                   Resulting Hash: fdc474dc5367208bc5ddde63411e1b742a90ba48
                                   
-- Hook limitations and independent CI checks: [your explanation]
+- Hook limitations and independent CI checks: Hooks provide early feedback as they run tests before a commit is created, thus allowing errors to be fixed locally. Hooks can be bypassed using git commit -m "Commit message" --no-verify, they can also be temporarily disbaled by chnaging the names of the hook files, committing a change, then renaming them back. Github actions are still required to run CI checks as hooks may be bypassed and divergences between local and remote branches such as uncommitted changes may cause local tests to pass but CI to fail.
 
-The hook may use the same failure case as section 2 or another case. A blocked
-commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
