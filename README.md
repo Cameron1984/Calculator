@@ -41,20 +41,33 @@ CALCULATOR
 ## Pre-Commit Hook ##
 - The calculator project uses a Git pre-commit hook to run the test suite automatically before a commit is accepted. The hook calls check.sh, which run the projects pytests
 
-Pre-requisits for pre-commit hook:
-- Python3 must be installed
-- Project dependencies must be installed using pip install -r requirements-dev.txt
+- Pre-requisits for pre-commit hook:
+    - Python3 must be installed
+    - Project dependencies must be installed using pip install -r requirements-dev.txt
 
-Installing hooks:
-Once inside the repository run commands:
-- git config core.hooksPath hooks
-- chmod +x hooks/pre-commit 
+- Installing hooks:
+    - Once inside the repository run commands:
+        - git config core.hooksPath hooks
+        - chmod +x hooks/pre-commit 
 
-Expected Results:
-- If all tests pass, the commit is allowed
-- If any tests fail, the commit is blocked
+- Expected Results:
+    - If all tests pass, the commit is allowed
+    - If any tests fail, the commit is blocked
 
-
+## Container Build Commands
+- Image Tag: calculator-batch:v1 
+- Build Command: docker build -t calculator-batch:v1 .
+- Run Commands: 
+    - Normal Batch: docker run --name calculator-normal calculator-batch:v1 python      
+                    batch_runner.py data/normal.csv results.csv
+    - Mixed Batch: docker run --name calculator-mixed calculator-batch:v1 python 
+                   batch_runner.py data/mixed.csv results.csv
+- Copy results to a location outside the container
+    - Normal Batch: docker cp calculator-normal:/app/results.csv evidence/ 
+                    docker-normal-results.csv
+    - Mixed Batch: docker cp calculator-mixed:/app/results.csv evidence/
+                   docker-mixed-results.csv
+        
 
 
 

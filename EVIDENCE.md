@@ -76,8 +76,11 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Common check script: Check Script Path: calculator/check.sh
                        Check Script: ./check.sh
+                       yml command: - name: Run the tests
+                                      run: ./check.sh
 
-- Prerequisites and hook installation: Information for Prerequisites and hook installation can be found under the "Pre-Commit Hook" section of README.md
+- Prerequisites and hook installation: Information for Prerequisites and hook installation can be found under the 
+                                       "Pre-Commit Hook" section of README.md
 
 - Blocked commit attempt: Short Transcript: "git commit..." caused check.sh to run. 1 test failed, 5 passed, the commit 
                                             was not accepted
@@ -103,7 +106,7 @@ missing feature is acceptable; retain the test in the final suite.
                                   commit was acceopted.
                                   Resulting Hash: fdc474dc5367208bc5ddde63411e1b742a90ba48
                                   
-- Hook limitations and independent CI checks: Hooks provide early feedback as they run tests before a commit is created, thus allowing errors to be fixed locally. Hooks can be bypassed using git commit -m "Commit message" --no-verify, they can also be temporarily disbaled by chnaging the names of the hook files, committing a change, then renaming them back. Github actions are still required to run CI checks as hooks may be bypassed and divergences between local and remote branches such as uncommitted changes may cause local tests to pass but CI to fail.
+- Hook limitations and independent CI checks: Hooks give early feedback because they run tests before a commit is created, allowing errors to be fixed locally. Hooks can be bypassed using git commit -m "Commit message" --no-verify, they can also be temporarily disbaled by chnaging the names of the hook files, committing a change, then renaming them back. Github actions are still required to run CI checks as hooks may be bypassed and divergences between local and remote branches such as uncommitted changes may cause local tests to pass but CI to fail.
 
 
 ## 4. Native and container batch runs
@@ -113,10 +116,20 @@ missing feature is acceptable; retain the test in the final suite.
                             Command for Mixed Results: python3 batch_runner.py data/mixed.csv mixed-results.csv > mixed-output.txt
                             Output Evidence Path: evidence/normal-output.txt, evidence/mixed-output.txt
  
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Container build/run commands and image tag: See "Container Build Commands" section in README.md
+
+- Input/output transfer: Input CSV files are copied into the container using "COPY . /app" in Dockerfile.
+                         These are accessed from /app/data when the batch-calculator is run.
+                         The generated results are initially stored in the container.
+
+                         docker cp can be used to copy them from the container to an external directory, making the results accessible outside the container. 
+
+- Mixed-run interpretation: Summary: 8 records processed - 4 Passed, 4 Failed
+                            One Error: "2,ERROR,,DIVISION_BY_ZERO," (from evidence/docker-mixed-results.csv)
+                            Later Successful Records: "3,OK,20.0," (from evidence/docker-mixed-results.csv)
+
+- Python version and Docker environment: Python 3.14.5, Docker version 29.10.1, build   
+                                         c48360f, Docker Desktop for Mac (apple sillicon), MacOS version 27.0.1
 
 ## 5. Container checks in CI during development
 
