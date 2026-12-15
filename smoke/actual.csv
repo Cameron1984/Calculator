@@ -1,5 +1,0 @@
-row,status,result,error_code
-1,OK,6.0,
-2,OK,5.0,
-3,OK,-12.0,
-4,ERROR,,DIVISION_BY_ZERO
