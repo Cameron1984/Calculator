@@ -56,7 +56,7 @@ CALCULATOR
 
 ## Container Build Commands
 - Image Tag: calculator-batch:v1 
-- Build Command: docker build -t calculator-batch:v1 .
+- Build Command: docker build -t calculator-batch:ci .
 - Run Commands: 
     - Normal Batch: docker run --name calculator-normal calculator-batch:v1 python      
                     batch_runner.py data/normal.csv results.csv
@@ -67,7 +67,14 @@ CALCULATOR
                     docker-normal-results.csv
     - Mixed Batch: docker cp calculator-mixed:/app/results.csv evidence/
                    docker-mixed-results.csv
-        
+
+## Smoke Tests ##
+- The smoke test chekcs that the containerised batch runner produces the expected output 
+- Docker must be running image with the tag calculator-batch:ci
+- Run Command: ./smoke.sh
+- Expected Result: DOCKER SMOKE CHECK PASSED
+- If results produced by the batch runner do not match the expected output the script will fail
+
 
 
 
