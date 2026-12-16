@@ -54,7 +54,7 @@ CALCULATOR
     - If all tests pass, the commit is allowed
     - If any tests fail, the commit is blocked
 
-## Container Build Commands
+## Container Build Commands ##
 - Image Tag: calculator-batch:v1 
 - Build Command: docker build -t calculator-batch:ci .
 - Run Commands: 
