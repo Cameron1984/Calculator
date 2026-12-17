@@ -60,13 +60,10 @@ CALCULATOR
 - Run Commands: 
     - Normal Batch: docker run --name calculator-normal calculator-batch:v1 python      
                     batch_runner.py data/normal.csv results.csv
-    - Mixed Batch: docker run --name calculator-mixed calculator-batch:v1 python 
-                   batch_runner.py data/mixed.csv results.csv
+    - Mixed Batch: docker run --name calculator-mixed calculator-batch:v1 python batch_runner.py data/mixed.csv results.csv
 - Copy results to a location outside the container
-    - Normal Batch: docker cp calculator-normal:/app/results.csv evidence/ 
-                    docker-normal-results.csv
-    - Mixed Batch: docker cp calculator-mixed:/app/results.csv evidence/
-                   docker-mixed-results.csv
+    - Normal Batch: docker cp calculator-normal:/app/results.csv evidence/docker-normal-results.csv
+    - Mixed Batch: docker cp calculator-mixed:/app/results.csv evidence/docker-mixed-results.csv
 
 ## Smoke Tests ##
 - The smoke test chekcs that the containerised batch runner produces the expected output 
